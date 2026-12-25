@@ -69,11 +69,11 @@ export function ProjectIndex() {
         </div>
 
         {/* Filter Pills + 3-Mode View Switcher */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 pt-1">
           <div
             role="tablist"
             aria-label="Filter projects"
-            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[#161616] border border-white/10"
+            className="no-scrollbar flex items-center gap-1 p-1 rounded-full bg-[#161616] border border-white/10 overflow-x-auto max-w-full"
           >
             {FILTERS.map((f) => {
               const active = filter === f.key;
@@ -84,7 +84,7 @@ export function ProjectIndex() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(f.key)}
-                  className={`relative tactile-press min-h-[36px] px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-medium tracking-[0.04em] cursor-pointer ${
+                  className={`relative tactile-press shrink-0 whitespace-nowrap min-h-[40px] px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-medium tracking-[0.04em] cursor-pointer ${
                     active ? "text-[#101010]" : "text-[#a3a3a3] hover:text-[#f3f3f3]"
                   }`}
                 >
@@ -104,7 +104,7 @@ export function ProjectIndex() {
           <div
             role="group"
             aria-label="Project layout view"
-            className="inline-flex items-center gap-1 p-1 rounded-full bg-[#161616] border border-white/10"
+            className="grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 rounded-full bg-[#161616] border border-white/10 w-full sm:w-auto"
           >
             {(
               [
@@ -120,7 +120,7 @@ export function ProjectIndex() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setView(key)}
-                  className={`relative tactile-press min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer ${
+                  className={`relative tactile-press min-h-[40px] px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer ${
                     active ? "text-[#101010]" : "text-[#a3a3a3] hover:text-[#f3f3f3]"
                   }`}
                 >
@@ -131,7 +131,7 @@ export function ProjectIndex() {
                       className="absolute inset-0 rounded-full bg-[#f3f3f3]"
                     />
                   )}
-                  <Icon className="relative z-10 w-3.5 h-3.5" />
+                  <Icon className="relative z-10 w-3.5 h-3.5 shrink-0" />
                   <span className="relative z-10">{label}</span>
                 </button>
               );
@@ -208,12 +208,12 @@ export function ProjectIndex() {
                 </Link>
 
                 {/* Separate Card Action Bar (Zero nested <a> tags, 1-click Case Study or Live App) */}
-                <div className="flex flex-wrap items-center justify-between gap-3 mx-4 sm:mx-5 mt-1 pt-4 pb-2 border-t border-white/10 text-[11px] font-mono-tech uppercase tracking-[0.12em]">
+                <div className="flex flex-wrap items-center justify-between gap-2 mx-4 sm:mx-5 mt-1 pt-3 pb-1 border-t border-white/10 text-[11px] font-mono-tech uppercase tracking-[0.12em]">
                   <span className="text-[#888888]">{project.status}</span>
                   <div className="flex items-center gap-4">
                     <Link
                       href={`/projects/${project.slug}`}
-                      className="editorial-link text-[#d4d4d4] hover:text-[#ffffff]"
+                      className="editorial-link inline-flex items-center min-h-[40px] text-[#d4d4d4] hover:text-[#ffffff]"
                     >
                       Case Study
                     </Link>
@@ -222,7 +222,7 @@ export function ProjectIndex() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="editorial-link inline-flex items-center gap-1 text-[#ffffff]"
+                        className="editorial-link inline-flex items-center gap-1 min-h-[40px] text-[#ffffff]"
                       >
                         <span>Live</span>
                         <ArrowUpRight className="w-3 h-3" />

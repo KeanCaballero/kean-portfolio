@@ -85,12 +85,12 @@ export function ProjectSpotlight({ projects }: ProjectSpotlightProps) {
         </div>
 
         {projects.length > 1 && (
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setIsPaused((p) => !p)}
               aria-label={isPaused ? "Resume spotlight reel" : "Pause spotlight reel"}
-              className="tactile-press w-9 h-9 rounded-full border border-white/15 hover:border-white/40 flex items-center justify-center text-[#c8c8c8] hover:text-[#ffffff] cursor-pointer"
+              className="tactile-press w-10 h-10 rounded-full border border-white/15 hover:border-white/40 flex items-center justify-center text-[#c8c8c8] hover:text-[#ffffff] cursor-pointer"
             >
               {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
             </button>
@@ -98,7 +98,7 @@ export function ProjectSpotlight({ projects }: ProjectSpotlightProps) {
               type="button"
               onClick={goPrev}
               aria-label="Previous project"
-              className="tactile-press w-9 h-9 rounded-full border border-white/15 hover:border-white/40 flex items-center justify-center text-[#c8c8c8] hover:text-[#ffffff] cursor-pointer"
+              className="tactile-press w-10 h-10 rounded-full border border-white/15 hover:border-white/40 flex items-center justify-center text-[#c8c8c8] hover:text-[#ffffff] cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -106,7 +106,7 @@ export function ProjectSpotlight({ projects }: ProjectSpotlightProps) {
               type="button"
               onClick={goNext}
               aria-label="Next project"
-              className="tactile-press w-9 h-9 rounded-full border border-white/15 hover:border-white/40 flex items-center justify-center text-[#c8c8c8] hover:text-[#ffffff] cursor-pointer"
+              className="tactile-press w-10 h-10 rounded-full border border-white/15 hover:border-white/40 flex items-center justify-center text-[#c8c8c8] hover:text-[#ffffff] cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -135,8 +135,18 @@ export function ProjectSpotlight({ projects }: ProjectSpotlightProps) {
           }}
           className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center"
         >
-          {/* Left 7 cols — Visual Stage */}
-          <div className="lg:col-span-7">
+          {/* Left 7 cols — Swipeable Visual Stage (motion-advanced Rule 3: offset + velocity) */}
+          <motion.div
+            drag={projects.length > 1 && !reduce ? "x" : false}
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.12}
+            onDragEnd={(_, info) => {
+              if (projects.length <= 1) return;
+              if (info.offset.x < -50 || info.velocity.x < -300) goNext();
+              else if (info.offset.x > 50 || info.velocity.x > 300) goPrev();
+            }}
+            className="lg:col-span-7 touch-pan-y"
+          >
             <Link
               href={`/projects/${activeProject.slug}`}
               data-cursor="view"
@@ -144,7 +154,7 @@ export function ProjectSpotlight({ projects }: ProjectSpotlightProps) {
             >
               <ProjectVisual project={activeProject} expanded vivid />
             </Link>
-          </div>
+          </motion.div>
 
           {/* Right 5 cols — Project Details & Actions */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-6">

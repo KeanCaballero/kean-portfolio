@@ -359,7 +359,7 @@ function MindBuddyInteractiveArt({ expanded = false }: { expanded?: boolean }) {
                 key={m.key}
                 type="button"
                 onClick={(e) => handleModeSelect(e, m.key)}
-                className={`relative tactile-press px-2.5 py-1 rounded-full font-mono-tech text-[9px] tracking-[0.14em] uppercase cursor-pointer ${
+                className={`relative tactile-press min-h-[34px] px-3 py-1.5 rounded-full font-mono-tech text-[10px] tracking-[0.12em] uppercase cursor-pointer ${
                   active ? "text-[#101010]" : "text-[#9a9a9a] hover:text-[#f3f3f3]"
                 }`}
               >
@@ -449,8 +449,10 @@ export function ProjectVisual({
   const heightClass = expanded
     ? project.image
       ? "aspect-[16/10] max-h-[540px]"
-      : "h-[320px] sm:h-[380px]"
-    : "h-[245px] sm:h-[285px]";
+      : "h-[330px] sm:h-[380px]"
+    : project.image
+      ? "aspect-[16/10] sm:aspect-auto sm:h-[285px]"
+      : "h-[280px] sm:h-[285px]";
 
   return (
     <div

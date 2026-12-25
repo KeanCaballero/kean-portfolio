@@ -32,15 +32,15 @@ export function Hero() {
   };
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-between px-6 sm:px-10 pt-28 pb-8 overflow-hidden">
+    <section className="relative min-h-[100svh] flex flex-col justify-between px-5 sm:px-10 pt-24 sm:pt-28 pb-7 sm:pb-8 overflow-hidden">
       <KineticHeroField />
 
       {/* Top breathing room below fixed header */}
-      <div className="h-4" />
+      <div className="h-2 sm:h-4" />
 
       {/* Center Monumental Architectural Hero */}
-      <div className="relative z-10 max-w-7xl w-full mx-auto my-auto py-8 sm:py-12 space-y-10 sm:space-y-14">
-        <h1 className="font-display font-medium uppercase text-[#f3f3f3] tracking-[-0.045em] leading-[0.86] text-[clamp(3.35rem,11.6vw,10.2rem)] select-none">
+      <div className="relative z-10 max-w-7xl w-full mx-auto my-auto py-6 sm:py-12 space-y-8 sm:space-y-14">
+        <h1 className="font-display font-medium uppercase text-[#f3f3f3] tracking-[-0.045em] leading-[0.88] text-[clamp(2.55rem,11.2vw,10.2rem)] select-none">
           {lines.map((word, idx) => (
             <span key={word} className="block overflow-hidden pb-1.5">
               <motion.span
@@ -111,7 +111,7 @@ export function Hero() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="tactile-press inline-flex items-center gap-2 py-1 text-xs font-mono-tech text-[#8e8e8e] hover:text-[#f3f3f3] cursor-pointer"
+              className="tactile-press inline-flex items-center gap-2 min-h-[44px] py-2 text-xs font-mono-tech text-[#8e8e8e] hover:text-[#f3f3f3] cursor-pointer"
             >
               <span className="relative w-3.5 h-3.5 flex items-center justify-center">
                 <AnimatePresence mode="wait" initial={false}>
@@ -158,7 +158,7 @@ export function Hero() {
 
         <a
           href="#work"
-          className="editorial-link py-1 text-[#a3a3a3] hover:text-[#f3f3f3]"
+          className="editorial-link inline-flex items-center min-h-[40px] text-[#a3a3a3] hover:text-[#f3f3f3]"
         >
           SCROLL TO EXPLORE ↓
         </a>

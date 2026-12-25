@@ -62,11 +62,11 @@ export function Header() {
             : "bg-transparent border-b border-transparent"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 py-4 sm:py-5 flex items-start justify-between gap-6">
+        <div className="max-w-7xl mx-auto px-5 sm:px-10 py-4 sm:py-5 flex items-start justify-between gap-4 sm:gap-6">
           {/* Left Reference-Style Slash + Stacked Micro-Metadata */}
           <Link
             href="/"
-            className="group flex items-start gap-5 sm:gap-10 text-[11px] leading-[1.35] tracking-[0.14em] uppercase text-[#a3a3a3] hover:text-[#f3f3f3] transition-colors"
+            className="group flex items-start gap-3.5 sm:gap-10 text-[10px] sm:text-[11px] leading-[1.35] tracking-[0.13em] sm:tracking-[0.14em] uppercase text-[#a3a3a3] hover:text-[#f3f3f3] transition-colors min-w-0"
           >
             <span className="font-mono-tech text-[#f3f3f3] text-sm leading-none pt-0.5">
               /
@@ -123,7 +123,7 @@ export function Header() {
               key="mobile-backdrop"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
+              exit={{ opacity: 0, transition: { duration: motionTokens.duration.instant } }}
               transition={{ duration: motionTokens.duration.fast }}
               onClick={() => setMenuOpen(false)}
               className="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm sm:hidden"
@@ -162,9 +162,29 @@ export function Header() {
                   </Link>
                 ))}
               </nav>
-              <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] font-mono-tech text-[#8e8e8e]">
-                <span>{identity.fullName}</span>
-                <span>{identity.year}</span>
+              <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono-tech uppercase tracking-[0.12em] text-[#8e8e8e]">
+                <a
+                  href={`mailto:${identity.email}`}
+                  className="py-1.5 text-[#f3f3f3]"
+                >
+                  Email ↗
+                </a>
+                <a
+                  href={identity.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="py-1.5 hover:text-[#f3f3f3]"
+                >
+                  GitHub ↗
+                </a>
+                <a
+                  href={identity.linkedinUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="py-1.5 hover:text-[#f3f3f3]"
+                >
+                  LinkedIn ↗
+                </a>
               </div>
             </motion.div>
           </>
