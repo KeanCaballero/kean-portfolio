@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #101010;
+  --bg-surface: #161616;
+  --bg-surface-elevated: #1c1c1c;
+  --fg-primary: #f3f3f3;
+  --fg-secondary: #a3a3a3;
+  --fg-muted: #707070;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-medium: rgba(255, 255, 255, 0.18);
+  --border-strong: rgba(255, 255, 255, 0.34);
+  --accent-pure: #ffffff;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--fg-primary);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) var(--bg-canvas);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--fg-primary);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    caret-color: var(--accent-pure);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: #ffffff;
+    color: #101010;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.85);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-canvas);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    border: 2px solid var(--bg-canvas);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.35);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile press feedback (emil-design-eng) */
+.tactile-press {
+  transition-property: transform, background-color, border-color, color;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out-expo);
+}
+
+.tactile-press:active {
+  transform: scale(0.97);
+}
+
+/* Editorial underline reveal gated for fine pointers */
+.editorial-link {
+  position: relative;
+  text-decoration: none;
+  transition-property: color;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out-expo);
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition-property: transform;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .editorial-link:hover::after,
+  .editorial-link[data-active="true"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .card-hover-stage:hover .card-hover-media {
+    transform: scale(1.035);
+  }
+
+  .card-hover-stage:hover .card-hover-arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+.editorial-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+.card-hover-media {
+  transition-property: transform;
+  transition-duration: 420ms;
+  transition-timing-function: var(--ease-out-expo);
+}
+
+.card-hover-arrow {
+  transition-property: transform, color;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-out-expo);
+}
+
+/* Matte studio film grain (static GPU composite, zero CPU loop) */
+.studio-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.032;
+  mix-blend-mode: overlay;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .tactile-press:active,
+  .card-hover-media,
+  .card-hover-arrow {
+    transform: none !important;
+    transition: opacity 0.15s ease !important;
+  }
+
+  .motion-safe-transition {
+    transition: opacity 0.15s ease !important;
+  }
+
+  .motion-reduce-transform {
+    transform: none !important;
+  }
+}
