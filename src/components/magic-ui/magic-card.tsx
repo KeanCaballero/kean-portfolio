@@ -8,7 +8,7 @@ interface MagicCardProps {
 }
 
 /**
- * Restrained Magic UI spotlight card aligned with Warm Obsidian + Amber Whisper tokens.
+ * Restrained Magic UI spotlight card aligned with pure monochrome studio tokens.
  * Uses direct CSS custom property mutation on pointermove (zero React re-renders).
  */
 export function MagicCard({ children, className = "" }: MagicCardProps) {
@@ -26,15 +26,15 @@ export function MagicCard({ children, className = "" }: MagicCardProps) {
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      className={`group/magic relative overflow-hidden rounded-[22px] bg-[#151412] border border-[#f2efe9]/10 hover:border-[#d4a373]/35 transition-colors duration-300 ${className}`}
+      className={`group/magic relative overflow-hidden rounded-[22px] bg-[#151515] border border-white/10 hover:border-white/28 transition-colors duration-300 ${className}`}
     >
-      {/* Pointer-tracking warm spotlight sheen (desktop fine pointer only) */}
+      {/* Pointer-tracking pure monochrome spotlight sheen (desktop fine pointer only) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -inset-px rounded-[inherit] opacity-0 group-hover/magic:opacity-100 transition-opacity duration-300 hidden md:block"
         style={{
           background:
-            "radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(212, 163, 115, 0.11), transparent 65%)",
+            "radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.09), transparent 65%)",
         }}
       />
       <div className="relative z-10 flex flex-col h-full">{children}</div>

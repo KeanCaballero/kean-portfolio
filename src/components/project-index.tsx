@@ -84,24 +84,24 @@ export function ProjectIndex() {
     <section
       ref={sectionRef}
       id="work"
-      className="relative max-w-7xl mx-auto px-6 sm:px-10 py-24 sm:py-32 border-t border-[#f2efe9]/10"
+      className="relative max-w-7xl mx-auto px-6 sm:px-10 py-24 sm:py-32 border-t border-white/10"
     >
       {/* Header + Controls */}
       <div className="work-header-reveal space-y-8 mb-12 sm:mb-14">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-3">
-            <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-[#f2efe9]">
+            <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-[#f3f3f3]">
               Selected{" "}
-              <span className="font-serif-accent text-[#d4a373] font-normal">
-                work
+              <span className="font-serif-accent text-[#ffffff] font-normal">
+                Work
               </span>
             </h2>
-            <p className="max-w-xl text-xs sm:text-sm leading-relaxed text-[#a8a298]">
-              Four real builds so far: a team healthcare capstone, two solo web apps I use myself, and an ESP32 desk buddy. Browse them as cards, a spotlight reel, or a quick list.
+            <p className="max-w-xl text-xs sm:text-sm leading-relaxed text-[#a3a3a3]">
+              Academic capstones, solo web utilities, and ESP32 hardware builds — switch between grid Showcase, interactive Spotlight reel, or rapid Index view.
             </p>
           </div>
 
-          <div className="font-mono-tech text-xs text-[#756f66] uppercase tracking-[0.14em]">
+          <div className="font-mono-tech text-xs text-[#707070] uppercase tracking-[0.14em]">
             Showing {String(visibleProjects.length).padStart(2, "0")} /{" "}
             {String(portfolio.projects.length).padStart(2, "0")}
           </div>
@@ -112,7 +112,7 @@ export function ProjectIndex() {
           <div
             role="tablist"
             aria-label="Filter projects"
-            className="flex flex-wrap sm:flex-nowrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-[#151412] border border-[#f2efe9]/10 max-w-full"
+            className="flex flex-wrap sm:flex-nowrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-[#161616] border border-white/10 max-w-full"
           >
             {FILTERS.map((f) => {
               const active = filter === f.key;
@@ -124,7 +124,7 @@ export function ProjectIndex() {
                   aria-selected={active}
                   onClick={() => setFilter(f.key)}
                   className={`relative tactile-press shrink-0 whitespace-nowrap min-h-[40px] px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-medium tracking-[0.04em] cursor-pointer ${
-                    active ? "text-[#0e0d0c]" : "text-[#a8a298] hover:text-[#f2efe9]"
+                    active ? "text-[#101010]" : "text-[#a3a3a3] hover:text-[#f3f3f3]"
                   }`}
                 >
                   {active && (
@@ -135,7 +135,7 @@ export function ProjectIndex() {
                           ? { duration: motionTokens.duration.fast }
                           : springs.snappy
                       }
-                      className="absolute inset-0 rounded-full bg-[#f2efe9]"
+                      className="absolute inset-0 rounded-full bg-[#f3f3f3]"
                     />
                   )}
                   <span className="relative z-10">{f.label}</span>
@@ -147,7 +147,7 @@ export function ProjectIndex() {
           <div
             role="group"
             aria-label="Project layout view"
-            className="grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 rounded-full bg-[#151412] border border-[#f2efe9]/10 w-full sm:w-auto"
+            className="grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 rounded-full bg-[#161616] border border-white/10 w-full sm:w-auto"
           >
             {(
               [
@@ -164,7 +164,7 @@ export function ProjectIndex() {
                   aria-pressed={active}
                   onClick={() => setView(key)}
                   className={`relative tactile-press min-h-[40px] px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer ${
-                    active ? "text-[#0e0d0c]" : "text-[#a8a298] hover:text-[#f2efe9]"
+                    active ? "text-[#101010]" : "text-[#a3a3a3] hover:text-[#f3f3f3]"
                   }`}
                 >
                   {active && (
@@ -175,7 +175,7 @@ export function ProjectIndex() {
                           ? { duration: motionTokens.duration.fast }
                           : springs.snappy
                       }
-                      className="absolute inset-0 rounded-full bg-[#f2efe9]"
+                      className="absolute inset-0 rounded-full bg-[#f3f3f3]"
                     />
                   )}
                   <Icon className="relative z-10 w-3.5 h-3.5 shrink-0" />
@@ -225,41 +225,41 @@ export function ProjectIndex() {
                   </div>
 
                   <div className="flex flex-col flex-1 gap-3.5 px-4 pt-5 pb-4 sm:px-5">
-                    <div className="flex items-center justify-between gap-3 font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#756f66]">
+                    <div className="flex items-center justify-between gap-3 font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#888888]">
                       <span>
                         {project.index} · {project.category}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[#d4a373]">
+                      <span className="inline-flex items-center gap-1 text-[#d4d4d4]">
                         {project.year}
                         <ArrowUpRight className="card-hover-arrow w-3.5 h-3.5" />
                       </span>
                     </div>
 
                     <div className="space-y-1.5">
-                      <h3 className="font-display text-2xl sm:text-[28px] font-medium tracking-[-0.025em] text-[#f2efe9]">
+                      <h3 className="font-display text-2xl sm:text-[28px] font-medium tracking-[-0.025em] text-[#f3f3f3]">
                         {project.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#c9c3b8]">
+                      <p className="text-xs sm:text-sm text-[#c8c8c8]">
                         {project.subtitle}
                       </p>
                     </div>
 
-                    <p className="text-xs sm:text-sm leading-relaxed text-[#a8a298]">
+                    <p className="text-xs sm:text-sm leading-relaxed text-[#999999]">
                       {project.summary}
                     </p>
                   </div>
                 </Link>
 
                 {/* Separate Card Action Bar (Zero nested <a> tags) */}
-                <div className="flex flex-wrap items-center justify-between gap-2 mx-4 sm:mx-5 mt-1 pt-3 pb-1 border-t border-[#f2efe9]/10 text-[11px] font-mono-tech uppercase tracking-[0.12em]">
-                  <span className="inline-flex items-center gap-2 text-[#8f897f]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#d4a373]/80" />
+                <div className="flex flex-wrap items-center justify-between gap-2 mx-4 sm:mx-5 mt-1 pt-3 pb-1 border-t border-white/10 text-[11px] font-mono-tech uppercase tracking-[0.12em]">
+                  <span className="inline-flex items-center gap-2 text-[#888888]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white/75" />
                     {project.status}
                   </span>
                   <div className="flex items-center gap-4">
                     <Link
                       href={`/projects/${project.slug}`}
-                      className="editorial-link inline-flex items-center min-h-[40px] text-[#c9c3b8] hover:text-[#f2efe9]"
+                      className="editorial-link inline-flex items-center min-h-[40px] text-[#d4d4d4] hover:text-[#ffffff]"
                     >
                       Case Study
                     </Link>
@@ -268,10 +268,10 @@ export function ProjectIndex() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="editorial-link inline-flex items-center gap-1 min-h-[40px] text-[#f2efe9]"
+                        className="editorial-link inline-flex items-center gap-1 min-h-[40px] text-[#ffffff]"
                       >
                         <span>Live</span>
-                        <ArrowUpRight className="w-3 h-3 text-[#d4a373]" />
+                        <ArrowUpRight className="w-3 h-3" />
                       </a>
                     )}
                   </div>
@@ -318,50 +318,50 @@ export function ProjectIndex() {
                 : motionTokens.duration.normal,
               ease: motionTokens.easing.smooth,
             }}
-            className="divide-y divide-[#f2efe9]/10 border-y border-[#f2efe9]/10"
+            className="divide-y divide-white/10 border-y border-white/10"
           >
             {visibleProjects.map((project) => (
               <div
                 key={project.slug}
-                className="card-hover-stage group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-center py-6 sm:py-7 hover:bg-[#f2efe9]/[0.025] px-2 -mx-2 rounded-lg transition-colors duration-200"
+                className="card-hover-stage group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-center py-6 sm:py-7 hover:bg-white/[0.02] px-2 -mx-2 rounded-lg transition-colors duration-200"
               >
                 <Link
                   href={`/projects/${project.slug}`}
                   data-cursor="view"
                   className="md:col-span-9 grid grid-cols-1 md:grid-cols-9 gap-2 md:gap-6 items-baseline"
                 >
-                  <span className="md:col-span-1 font-mono-tech text-xs text-[#756f66]">
+                  <span className="md:col-span-1 font-mono-tech text-xs text-[#707070]">
                     {project.index}
                   </span>
                   <div className="md:col-span-4 space-y-1">
-                    <h3 className="font-display text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-[#f2efe9]">
+                    <h3 className="font-display text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-[#f3f3f3]">
                       {project.title}
                     </h3>
-                    <p className="text-xs text-[#8f897f] md:hidden">
+                    <p className="text-xs text-[#8e8e8e] md:hidden">
                       {project.subtitle}
                     </p>
                   </div>
-                  <span className="hidden md:block md:col-span-4 text-sm text-[#a8a298]">
+                  <span className="hidden md:block md:col-span-4 text-sm text-[#a3a3a3]">
                     {project.subtitle}
                   </span>
                 </Link>
 
                 <div className="md:col-span-3 flex items-center md:justify-end gap-4 font-mono-tech text-[11px] uppercase tracking-[0.12em]">
-                  <span className="text-[#756f66]">{project.year}</span>
+                  <span className="text-[#888888]">{project.year}</span>
                   {project.liveUrl && (
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="editorial-link inline-flex items-center gap-1 text-[#f2efe9]"
+                      className="editorial-link inline-flex items-center gap-1 text-[#f3f3f3]"
                     >
                       <span>Live</span>
-                      <ArrowUpRight className="w-3 h-3 text-[#d4a373]" />
+                      <ArrowUpRight className="w-3 h-3" />
                     </a>
                   )}
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="inline-flex items-center gap-1 text-[#c9c3b8] hover:text-[#f2efe9]"
+                    className="inline-flex items-center gap-1 text-[#d4d4d4] hover:text-[#ffffff]"
                   >
                     <span>Read</span>
                     <ArrowUpRight className="card-hover-arrow w-3.5 h-3.5" />

@@ -83,18 +83,18 @@ const FRAGMENT_SHADER = /* glsl */ `
     float zenith = exp(-length((uv - vec2(0.72, 0.76)) * vec2(1.1, 1.35)) * 2.1);
     float radialMask = 1.0 - smoothstep(0.28, 1.05, length((uv - vec2(0.55, 0.52)) * vec2(1.05, 1.2)));
 
-    // Palette: Warm Obsidian (#0e0d0c), Bone (#f2efe9), Amber Whisper (#d4a373)
-    vec3 obsidian = vec3(0.055, 0.051, 0.047);
-    vec3 warmStone = vec3(0.115, 0.106, 0.096);
-    vec3 bone = vec3(0.949, 0.937, 0.914);
-    vec3 amber = vec3(0.831, 0.639, 0.451);
+    // Palette: Pure Monochrome Obsidian (#101010), Graphite, Silver, Alabaster (#f3f3f3)
+    vec3 obsidian = vec3(0.063, 0.063, 0.063);
+    vec3 graphite = vec3(0.118, 0.118, 0.118);
+    vec3 silver = vec3(0.84, 0.84, 0.84);
+    vec3 white = vec3(0.953, 0.953, 0.953);
 
-    vec3 col = mix(obsidian, warmStone, smoothstep(0.22, 0.82, field) * 0.55 * radialMask);
-    col += amber * zenith * 0.065;
-    col += amber * pointerGlow * 0.055;
+    vec3 col = mix(obsidian, graphite, smoothstep(0.22, 0.82, field) * 0.55 * radialMask);
+    col += white * zenith * 0.055;
+    col += white * pointerGlow * 0.05;
 
-    // Subtle contour strokes modulated by warmth & pointer proximity
-    vec3 lineCol = mix(bone * 0.14, amber * 0.34, pointerGlow * 0.85 + zenith * 0.35);
+    // Subtle monochrome contour strokes modulated by pointer proximity
+    vec3 lineCol = mix(silver * 0.13, white * 0.32, pointerGlow * 0.85 + zenith * 0.35);
     col += lineCol * line * radialMask * 0.72;
 
     // Bottom seamless fade into canvas
@@ -275,7 +275,7 @@ export function OglHeroShader() {
         }`}
         style={{
           background:
-            "radial-gradient(ellipse 65% 50% at 72% 24%, rgba(212,163,115,0.11) 0%, rgba(14,13,12,0) 70%), radial-gradient(ellipse 50% 45% at 24% 72%, rgba(242,239,233,0.04) 0%, rgba(14,13,12,0) 70%)",
+            "radial-gradient(ellipse 65% 50% at 72% 24%, rgba(255,255,255,0.07) 0%, rgba(16,16,16,0) 70%), radial-gradient(ellipse 50% 45% at 24% 72%, rgba(255,255,255,0.035) 0%, rgba(16,16,16,0) 70%)",
         }}
       />
     </div>

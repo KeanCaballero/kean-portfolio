@@ -55,28 +55,28 @@ export function ContactFooter() {
     <footer
       ref={footerRef}
       id="contact"
-      className="max-w-7xl mx-auto px-6 sm:px-10 pt-24 pb-12 border-t border-[#f2efe9]/10"
+      className="max-w-7xl mx-auto px-6 sm:px-10 pt-24 pb-12 border-t border-white/10"
     >
       <div className="footer-reveal space-y-8 pb-20">
-        <div className="inline-flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.18em] uppercase text-[#a8a298]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#d4a373]" />
+        <div className="inline-flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.18em] uppercase text-[#8e8e8e]">
+          <span className="w-1.5 h-1.5 rounded-full bg-white" />
           <span>{identity.availability}</span>
         </div>
 
-        <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-medium tracking-[-0.04em] leading-[0.96] text-[#f2efe9] max-w-4xl">
-          {closing.headlineStart}{" "}
-          <span className="font-serif-accent text-[#d4a373] font-normal tracking-normal">
-            {closing.headlineAccent}
+        <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-medium tracking-[-0.04em] leading-[0.95] text-[#f3f3f3] max-w-4xl">
+          Let&apos;s build something{" "}
+          <span className="font-serif-accent text-[#ffffff] font-normal tracking-normal">
+            useful.
           </span>
         </h2>
 
-        <p className="max-w-xl text-sm leading-relaxed text-[#a8a298]">
+        <p className="max-w-xl text-sm leading-relaxed text-[#a3a3a3]">
           {closing.subtext}
         </p>
 
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <MagneticButton onClick={handleCopyEmail} variant="primary">
-            <span className="relative w-3.5 h-3.5 flex items-center justify-center text-[#0e0d0c]">
+            <span className="relative w-3.5 h-3.5 flex items-center justify-center text-[#101010]">
               <AnimatePresence mode="wait" initial={false}>
                 {copied ? (
                   <motion.span
@@ -87,7 +87,7 @@ export function ContactFooter() {
                     transition={{ duration: motionTokens.duration.instant }}
                     className="flex items-center justify-center"
                   >
-                    <Check className="w-3.5 h-3.5 text-[#0e0d0c]" strokeWidth={2.25} />
+                    <Check className="w-3.5 h-3.5 text-[#101010]" strokeWidth={2.25} />
                   </motion.span>
                 ) : (
                   <motion.span
@@ -98,7 +98,7 @@ export function ContactFooter() {
                     transition={{ duration: motionTokens.duration.instant }}
                     className="flex items-center justify-center"
                   >
-                    <Copy className="w-3.5 h-3.5 text-[#0e0d0c]" strokeWidth={2} />
+                    <Copy className="w-3.5 h-3.5 text-[#101010]" strokeWidth={2} />
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -123,7 +123,7 @@ export function ContactFooter() {
         </div>
       </div>
 
-      <div className="pt-6 border-t border-[#f2efe9]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] font-mono-tech uppercase tracking-[0.14em] text-[#756f66]">
+      <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] font-mono-tech uppercase tracking-[0.14em] text-[#707070]">
         <span>
           © {identity.year} {identity.fullName} · {identity.degree}
         </span>
@@ -132,7 +132,7 @@ export function ContactFooter() {
             href={identity.githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="editorial-link hover:text-[#f2efe9]"
+            className="editorial-link hover:text-[#f3f3f3]"
           >
             GitHub
           </a>
@@ -140,14 +140,14 @@ export function ContactFooter() {
             href={identity.linkedinUrl}
             target="_blank"
             rel="noreferrer"
-            className="editorial-link hover:text-[#f2efe9]"
+            className="editorial-link hover:text-[#f3f3f3]"
           >
             LinkedIn
           </a>
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="editorial-link hover:text-[#f2efe9] cursor-pointer uppercase"
+            className="editorial-link hover:text-[#f3f3f3] cursor-pointer uppercase"
           >
             {identity.email}
           </button>

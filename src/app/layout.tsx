@@ -43,11 +43,11 @@ export const metadata: Metadata = {
     template: `%s · ${portfolio.identity.fullName}`,
   },
   description:
-    "Portfolio of Kean Caballero. BS Information Technology student building practical full-stack web apps, safety-limited AI tools, and ESP32 hardware projects.",
+    "Portfolio of Kean Caballero — BS Information Technology student building full-stack web apps, guardrailed AI workflows, and ESP32 hardware prototypes.",
   openGraph: {
     title: `${portfolio.identity.fullName} — Aspiring Full-Stack Developer`,
     description:
-      "I build practical web apps, careful AI tools, and working ESP32 hardware projects.",
+      "Curious by nature. Building useful software — full-stack web apps, guardrailed AI workflows, and ESP32 hardware prototypes.",
     type: "website",
     siteName: portfolio.identity.fullName,
   },
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${portfolio.identity.fullName} — Aspiring Full-Stack Developer`,
     description:
-      "BS Information Technology student building practical full-stack web apps and ESP32 projects.",
+      "BS Information Technology student building practical full-stack web apps and ESP32 prototypes.",
   },
 };
 
@@ -70,7 +70,7 @@ export default function RootLayout({
       className={`${plusJakartaSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
       style={{ ["--font-sans" as string]: "var(--font-display)" }}
     >
-      <body className="min-h-screen bg-[#0e0d0c] text-[#f2efe9]">
+      <body className="min-h-screen bg-[#101010] text-[#f3f3f3]">
         {/* Matte studio film-grain overlay (static composite, zero animation overhead) */}
         <div
           aria-hidden="true"

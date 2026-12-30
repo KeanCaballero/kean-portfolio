@@ -37,10 +37,10 @@ export function ScrollRail() {
       aria-hidden="true"
       className="fixed right-6 sm:right-10 bottom-8 z-30 hidden sm:flex flex-col items-center pointer-events-none"
     >
-      <div className="relative w-px h-36 bg-[#f2efe9]/20">
+      <div className="relative w-px h-36 bg-white/25">
         <div
           ref={dotRef}
-          className="absolute -left-[2.5px] top-0 w-1.5 h-1.5 rounded-full bg-[#d4a373] will-change-transform"
+          className="absolute -left-[2.5px] top-0 w-1.5 h-1.5 rounded-full bg-[#ffffff] will-change-transform"
         />
       </div>
     </div>

@@ -7,7 +7,7 @@ interface MarqueeProps {
 }
 
 /**
- * Calm Magic UI editorial marquee strip.
+ * Calm Magic UI editorial marquee strip in pure monochrome.
  * Pauses on hover and renders statically when prefers-reduced-motion is active.
  */
 export function Marquee({ items, duration = 34, className = "" }: MarqueeProps) {
@@ -27,12 +27,12 @@ export function Marquee({ items, duration = 34, className = "" }: MarqueeProps) 
           key={`${duplicate ? "b" : "a"}-${item}`}
           className="flex items-center gap-8 shrink-0"
         >
-          <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#a8a298]">
+          <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#a3a3a3]">
             {item}
           </span>
           <span
             aria-hidden="true"
-            className="w-1 h-1 rounded-full bg-[#d4a373]/70 shrink-0"
+            className="w-1 h-1 rounded-full bg-white/45 shrink-0"
           />
         </div>
       ))}
@@ -41,7 +41,7 @@ export function Marquee({ items, duration = 34, className = "" }: MarqueeProps) 
 
   return (
     <div
-      className={`group relative flex overflow-hidden py-4 border-y border-[#f2efe9]/[0.08] [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] ${className}`}
+      className={`group relative flex overflow-hidden py-4 border-y border-white/[0.08] [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] ${className}`}
     >
       {track(false)}
       {track(true)}
