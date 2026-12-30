@@ -62,7 +62,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                   ? { duration: motionTokens.duration.fast }
                   : springs.snappy
               }
-              className="px-4 py-2.5 rounded-full bg-[#f2f2f2] text-[#111111] text-xs font-medium tracking-wide shadow-xl"
+              className="px-4 py-2.5 rounded-full bg-[#f2efe9] text-[#0e0d0c] border border-[#d4a373]/40 text-xs font-medium tracking-wide shadow-xl"
             >
               {toast.message}
             </motion.div>

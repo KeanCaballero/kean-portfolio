@@ -1,25 +1,46 @@
 "use client";
 
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
-import { springs } from "@/lib/motion-tokens";
-import { useMounted, useSafeMotion } from "@/hooks/use-reduced-motion";
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { useSafeMotion } from "@/hooks/use-reduced-motion";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export function ScrollRail() {
-  const mounted = useMounted();
+  const railRef = useRef<HTMLDivElement>(null);
+  const dotRef = useRef<HTMLDivElement>(null);
   const { reduce } = useSafeMotion();
-  const { scrollYProgress } = useScroll();
-  const smoothProgress = useSpring(scrollYProgress, springs.snappy);
-  const dotY = useTransform(smoothProgress, [0, 1], [0, 128]);
+
+  useGSAP(
+    () => {
+      if (reduce || !dotRef.current) return;
+
+      gsap.to(dotRef.current, {
+        y: 128,
+        ease: "none",
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.25,
+        },
+      });
+    },
+    { scope: railRef, dependencies: [reduce], revertOnUpdate: true }
+  );
 
   return (
     <div
+      ref={railRef}
       aria-hidden="true"
       className="fixed right-6 sm:right-10 bottom-8 z-30 hidden sm:flex flex-col items-center pointer-events-none"
     >
-      <div className="relative w-px h-36 bg-white/25">
-        <motion.div
-          className="absolute -left-[2.5px] top-0 w-1.5 h-1.5 rounded-full bg-[#ffffff]"
-          style={mounted && !reduce ? { y: dotY } : { y: 128 }}
+      <div className="relative w-px h-36 bg-[#f2efe9]/20">
+        <div
+          ref={dotRef}
+          className="absolute -left-[2.5px] top-0 w-1.5 h-1.5 rounded-full bg-[#d4a373] will-change-transform"
         />
       </div>
     </div>

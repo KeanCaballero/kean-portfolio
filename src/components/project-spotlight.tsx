@@ -72,12 +72,12 @@ export function ProjectSpotlight({ projects }: ProjectSpotlightProps) {
       onBlurCapture={() => setIsFocused(false)}
       aria-roledescription="carousel"
       aria-label="Project spotlight reel"
-      className="rounded-[24px] bg-[#151515] border border-white/[0.11] p-4 sm:p-6 space-y-6"
+      className="rounded-[24px] bg-[#151412] border border-[#f2efe9]/[0.11] p-4 sm:p-6 space-y-6"
     >
       {/* Top Controls Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
         <div className="flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.16em] uppercase text-[#a3a3a3]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#f3f3f3]" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#d4a373]" />
           <span>
             SPOTLIGHT · {String(safeIndex + 1).padStart(2, "0")} /{" "}
             {String(projects.length).padStart(2, "0")}
@@ -262,7 +262,7 @@ export function ProjectSpotlight({ projects }: ProjectSpotlightProps) {
                         ? { duration: AUTO_INTERVAL_MS / 1000, ease: "linear" }
                         : springs.snappy
                     }
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#f3f3f3] origin-left"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#d4a373] origin-left"
                   />
                 )}
               </button>

@@ -58,7 +58,7 @@ export function Header() {
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
           scrolled || menuOpen
-            ? "bg-[#101010]/90 backdrop-blur-md border-b border-white/[0.08]"
+            ? "bg-[#0e0d0c]/90 backdrop-blur-md border-b border-[#f2efe9]/[0.08]"
             : "bg-transparent border-b border-transparent"
         }`}
       >
@@ -66,17 +66,17 @@ export function Header() {
           {/* Left Reference-Style Slash + Stacked Micro-Metadata */}
           <Link
             href="/"
-            className="group flex items-start gap-3.5 sm:gap-10 text-[10px] sm:text-[11px] leading-[1.35] tracking-[0.13em] sm:tracking-[0.14em] uppercase text-[#a3a3a3] hover:text-[#f3f3f3] transition-colors min-w-0"
+            className="group flex items-start gap-3.5 sm:gap-10 text-[10px] sm:text-[11px] leading-[1.35] tracking-[0.13em] sm:tracking-[0.14em] uppercase text-[#a8a298] hover:text-[#f2efe9] transition-colors min-w-0"
           >
-            <span className="font-mono-tech text-[#f3f3f3] text-sm leading-none pt-0.5">
+            <span className="font-mono-tech text-[#d4a373] text-sm leading-none pt-0.5">
               /
             </span>
             <span className="flex flex-col">
-              <span className="text-[#f3f3f3]">{identity.roleTop}</span>
+              <span className="text-[#f2efe9]">{identity.roleTop}</span>
               <span>{identity.roleBottom}</span>
             </span>
             <span className="hidden md:flex flex-col">
-              <span className="text-[#f3f3f3]">{identity.portfolioLabel}</span>
+              <span className="text-[#f2efe9]">{identity.portfolioLabel}</span>
               <span className="font-mono-tech">{identity.year}</span>
             </span>
           </Link>
@@ -93,8 +93,8 @@ export function Header() {
                 data-active={item.active}
                 className={`editorial-link pb-1 ${
                   item.active
-                    ? "text-[#ffffff]"
-                    : "text-[#c8c8c8] hover:text-[#ffffff]"
+                    ? "text-[#f2efe9]"
+                    : "text-[#c9c3b8] hover:text-[#f2efe9]"
                 }`}
               >
                 {item.label}
@@ -108,7 +108,7 @@ export function Header() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
-            className="sm:hidden tactile-press -mt-1 -mr-1 w-11 h-11 rounded-full flex items-center justify-center text-[#f3f3f3] border border-white/15 bg-[#161616] cursor-pointer"
+            className="sm:hidden tactile-press -mt-1 -mr-1 w-11 h-11 rounded-full flex items-center justify-center text-[#f2efe9] border border-[#f2efe9]/15 bg-[#151412] cursor-pointer"
           >
             {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -147,7 +147,7 @@ export function Header() {
                   ? { duration: motionTokens.duration.fast }
                   : springs.snappy
               }
-              className="fixed top-20 inset-x-4 z-50 rounded-2xl bg-[#161616] border border-white/15 p-6 space-y-5 shadow-2xl sm:hidden"
+              className="fixed top-20 inset-x-4 z-50 rounded-2xl bg-[#151412] border border-[#f2efe9]/15 p-6 space-y-5 shadow-2xl sm:hidden"
             >
               <nav className="flex flex-col divide-y divide-white/10">
                 {navItems.map((item) => (

@@ -147,7 +147,7 @@ function MindBuddyInteractiveArt({ expanded = false }: { expanded?: boolean }) {
                   duration: 2.2,
                   ease: motionTokens.easing.smooth,
                 }}
-                className="w-1.5 h-1.5 rounded-full bg-[#f3f3f3]"
+                className="w-1.5 h-1.5 rounded-full bg-[#d4a373]"
               />
               <span className="font-mono-tech text-[9px] tracking-[0.18em] text-[#8a8a8a]">
                 ESP32-S3
@@ -369,7 +369,7 @@ function MindBuddyInteractiveArt({ expanded = false }: { expanded?: boolean }) {
                     transition={
                       reduce ? { duration: motionTokens.duration.fast } : springs.snappy
                     }
-                    className="absolute inset-0 rounded-full bg-[#f3f3f3]"
+                    className="absolute inset-0 rounded-full bg-[#f2efe9]"
                   />
                 )}
                 <span className="relative z-10">{m.label}</span>
@@ -407,7 +407,7 @@ function LiveAppScreenshot({
             {project.liveDomain}
           </span>
         )}
-        <span className="font-mono-tech text-[9px] tracking-[0.14em] uppercase text-[#a3a3a3]">
+        <span className="font-mono-tech text-[9px] tracking-[0.14em] uppercase text-[#d4a373]">
           LIVE
         </span>
       </div>

@@ -1,23 +1,29 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import {
+  Instrument_Serif,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { ScrollRail } from "@/components/scroll-rail";
 import { ToastProvider } from "@/components/toast-provider";
 import { PageTransition } from "@/components/page-transition";
 import { CustomCursor } from "@/components/custom-cursor";
+import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 import { portfolio } from "@/data/portfolio";
 
-const spaceGrotesk = Space_Grotesk({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-display",
   display: "swap",
 });
 
-const inter = Inter({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-sans",
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -37,11 +43,11 @@ export const metadata: Metadata = {
     template: `%s · ${portfolio.identity.fullName}`,
   },
   description:
-    "Portfolio of Kean Caballero — BS Information Technology student building full-stack web apps, guardrailed AI workflows, and ESP32 hardware prototypes.",
+    "Portfolio of Kean Caballero. BS Information Technology student building practical full-stack web apps, safety-limited AI tools, and ESP32 hardware projects.",
   openGraph: {
     title: `${portfolio.identity.fullName} — Aspiring Full-Stack Developer`,
     description:
-      "Curious by nature. Building useful software — full-stack web apps, guardrailed AI workflows, and ESP32 hardware prototypes.",
+      "I build practical web apps, careful AI tools, and working ESP32 hardware projects.",
     type: "website",
     siteName: portfolio.identity.fullName,
   },
@@ -49,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${portfolio.identity.fullName} — Aspiring Full-Stack Developer`,
     description:
-      "BS Information Technology student building practical full-stack web apps and ESP32 prototypes.",
+      "BS Information Technology student building practical full-stack web apps and ESP32 projects.",
   },
 };
 
@@ -61,20 +67,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${plusJakartaSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      style={{ ["--font-sans" as string]: "var(--font-display)" }}
     >
-      <body className="min-h-screen bg-[#101010] text-[#f3f3f3]">
+      <body className="min-h-screen bg-[#0e0d0c] text-[#f2efe9]">
         {/* Matte studio film-grain overlay (static composite, zero animation overhead) */}
         <div
           aria-hidden="true"
           className="studio-grain fixed inset-0 z-[60] pointer-events-none"
         />
-        <ToastProvider>
-          <CustomCursor />
-          <Header />
-          <ScrollRail />
-          <PageTransition>{children}</PageTransition>
-        </ToastProvider>
+        <SmoothScrollProvider>
+          <ToastProvider>
+            <CustomCursor />
+            <Header />
+            <ScrollRail />
+            <PageTransition>{children}</PageTransition>
+          </ToastProvider>
+        </SmoothScrollProvider>
       </body>
     </html>
   );

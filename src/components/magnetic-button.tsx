@@ -57,8 +57,8 @@ export function MagneticButton({
 
   const baseStyles =
     variant === "primary"
-      ? "bg-[#ffffff] text-[#101010] hover:bg-[#e8e8e8]"
-      : "bg-transparent text-[#f3f3f3] border border-white/20 hover:border-white/55 hover:bg-white/[0.04]";
+      ? "bg-[#f2efe9] text-[#0e0d0c] hover:bg-[#e7e1d7]"
+      : "bg-transparent text-[#f2efe9] border border-[#f2efe9]/20 hover:border-[#d4a373]/60 hover:bg-[#f2efe9]/[0.04]";
 
   const sharedClasses = `tactile-press inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-xs font-medium tracking-[0.12em] uppercase cursor-pointer ${baseStyles} ${className}`;
 

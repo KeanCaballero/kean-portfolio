@@ -75,7 +75,7 @@ export function CustomCursor() {
         ease: motionTokens.easing.sharp,
       }}
     >
-      <div className="w-16 h-16 rounded-full bg-[#f3f3f3] text-[#101010] shadow-xl flex items-center justify-center">
+      <div className="w-16 h-16 rounded-full bg-[#d4a373] text-[#0e0d0c] shadow-xl flex items-center justify-center">
         <span className="font-mono-tech text-[10px] font-semibold tracking-[0.18em] uppercase">
           VIEW
         </span>
