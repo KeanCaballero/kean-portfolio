@@ -68,8 +68,8 @@ export function Header() {
             href="/"
             className="group flex items-start gap-3.5 sm:gap-10 text-[10px] sm:text-[11px] leading-[1.35] tracking-[0.13em] sm:tracking-[0.14em] uppercase text-[#a3a3a3] hover:text-[#f3f3f3] transition-colors min-w-0"
           >
-            <span className="font-mono-tech text-[#f3f3f3] text-sm leading-none pt-0.5">
-              /
+            <span className="font-display font-semibold text-[#f3f3f3] text-sm leading-none pt-0.5">
+              K
             </span>
             <span className="flex flex-col">
               <span className="text-[#f3f3f3]">{identity.roleTop}</span>

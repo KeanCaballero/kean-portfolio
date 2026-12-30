@@ -35,7 +35,7 @@ export default function OpenGraphImage() {
           }}
         >
           <div style={{ display: "flex", gap: 48 }}>
-            <span style={{ color: "#F3F3F3" }}>/</span>
+            <span style={{ color: "#F3F3F3", fontWeight: 600 }}>K</span>
             <span>ASPIRING FULL-STACK DEVELOPER</span>
             <span>PORTFOLIO 2026</span>
           </div>

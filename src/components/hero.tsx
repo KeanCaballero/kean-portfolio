@@ -105,15 +105,6 @@ export function Hero() {
 
       {/* Center Monumental Architectural Hero */}
       <div className="relative z-10 max-w-7xl w-full mx-auto my-auto py-6 sm:py-12 space-y-8 sm:space-y-14">
-        {/* Monochrome availability micro-pill */}
-        <div className="hero-stagger inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#161616]/80 border border-white/12 backdrop-blur-sm text-[10px] sm:text-[11px] font-mono-tech uppercase tracking-[0.14em] text-[#a3a3a3]">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full rounded-full bg-white opacity-60 animate-ping motion-reduce:animate-none" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
-          </span>
-          <span>{identity.availability}</span>
-        </div>
-
         <h1 className="font-display font-medium uppercase text-[#f3f3f3] tracking-[-0.045em] leading-[0.88] text-[clamp(2.55rem,11.2vw,10.2rem)] select-none">
           {lines.map((word) => (
             <span key={word} className="block overflow-hidden pb-1.5">

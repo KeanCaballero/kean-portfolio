@@ -26,7 +26,7 @@ export default function Icon() {
           borderRadius: 14,
         }}
       >
-        K/
+        K
       </div>
     ),
     { ...size }
